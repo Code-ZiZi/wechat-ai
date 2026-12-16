@@ -9,7 +9,6 @@
   <img src="https://img.shields.io/badge/DeepSeek-Web-4D6BFE?style=flat-square&logo=deepseek&logoColor=white" alt="DeepSeek">
   <img src="https://img.shields.io/badge/WeChat-Style-07C160?style=flat-square&logo=wechat&logoColor=white" alt="WeChat">
   <img src="https://img.shields.io/badge/JavaScript-JS-F1E05A?style=flat-square&logo=javascript&logoColor=whitegrey" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Server-None-2EA44F?style=flat-square" alt="No Server">
   <img src="https://img.shields.io/badge/API%20Key-Not%20Required-6E7781?style=flat-square" alt="No API Key">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0969DA?style=flat-square" alt="License"></a>
 </div>
