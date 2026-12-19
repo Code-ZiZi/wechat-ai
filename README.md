@@ -7,8 +7,8 @@
 
 <div align="center">
   <img src="https://img.shields.io/badge/Electron-Desktop-47848F?style=flat-square&logo=electron&logoColor=white" alt="Electron">
-  <img src="https://img.shields.io/badge/DeepSeek-Web-93C5FD?style=flat-square&labelColor=4D6BFE&logo=deepseek&logoColor=white" alt="DeepSeek">
-  <img src="https://img.shields.io/badge/%E8%B1%86%E5%8C%85-Web-FFFFFF?style=flat-square&labelColor=F5A623&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTEiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNyA5YzAtMS4xLjktMiAyLTJoNmMxLjEgMCAyIC45IDIgMnY1YzAgMi4yLTEuOCA0LTQgNGgtMmMtMi4yIDAtNC0xLjgtNC00VjlaIiBmaWxsPSIjRjVBMjIzIi8+PGNpcmNsZSBjeD0iOS41IiBjeT0iMTEiIHI9IjEuMiIgZmlsbD0iIzMzMyIvPjxjaXJjbGUgY3g9IjE0LjUiIGN5PSIxMSIgcj0iMS4yIiBmaWxsPSIjMzMzIi8+PHBhdGggZD0iTTkuNSAxNC41Yy41LjggMS4zIDEuMiAyLjUgMS4yczItLjQgMi41LTEuMiIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PC9zdmc+&logoColor=white" alt="Doubao">
+  <img src="https://img.shields.io/badge/DeepSeek-Web-4D6BFE?style=flat-square&logo=deepseek&logoColor=white" alt="DeepSeek">
+  <img src="https://img.shields.io/badge/Doubao-Web-white?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTEiIGZpbGw9IiNGNUE2MjMiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5IiBmaWxsPSIjRkZEMTY2Ii8+PGNpcmNsZSBjeD0iOSIgY3k9IjExIiByPSIxLjUiIGZpbGw9IiMzMzMiLz48Y2lyY2xlIGN4PSIxNSIgY3k9IjExIiByPSIxLjUiIGZpbGw9IiMzMzMiLz48cGF0aCBkPSJNOSAxNWMxLjUgMS41IDQuNSAxLjUgNiAwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMS41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="Doubao">
   <img src="https://img.shields.io/badge/JavaScript-ES6+-F1E05A?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/API%20Key-Not%20Required-6E7781?style=flat-square" alt="No API Key">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0969DA?style=flat-square" alt="License"></a>
