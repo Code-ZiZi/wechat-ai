@@ -315,7 +315,7 @@ AIChatDesktop/
 - 豆包回复节点：`preload_doubao.js` 中的 `[data-testid="message_text_content"]`
 - DeepSeek 回复节点：`preload_deepseek.js` 中的 `div[class*="ds-markdown"]`
 
-### 3. 打包为桌面快捷方式（后续规划）
+### 3. 打包为桌面快捷方式
 在 `package.json` 中配置 `electron-builder` 后，执行：
 
 ```bash
