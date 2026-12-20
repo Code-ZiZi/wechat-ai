@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Electron-Desktop-47848F?style=flat-square&logo=electron&logoColor=white" alt="Electron">
   <img src="https://img.shields.io/badge/DeepSeek-Web-4D6BFE?style=flat-square&logo=deepseek&logoColor=white" alt="DeepSeek">
   <img src="https://img.shields.io/badge/Doubao-Web-F5A623?style=flat-square&logo=https%3A%2F%2Flf-flow-web-cdn.doubao.com%2Fobj%2Fflow-doubao%2Fdoubao%2Fweb%2Flogo-icon.png&logoColor=white" alt="Doubao">
-  <img src="https://img.shields.io/badge/JavaScript-ES6+-F1E05A?style=flat-square&logo=javascript&logoColor=whiteblack" alt="JavaScript">
+  <img src="https://img.shields.io/badge/JavaScript-ES6+-F1E05A?style=flat-square&logo=javascript&logoColor=yellowwhite" alt="JavaScript">
   <img src="https://img.shields.io/badge/API%20Key-Not%20Required-6E7781?style=flat-square" alt="No API Key">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0969DA?style=flat-square" alt="License"></a>
 </div>
