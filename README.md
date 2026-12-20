@@ -1,6 +1,6 @@
 <div align="center">
-  <h1>爱聊 (WeChat.ai)</h1>
-  <p><b>基于 Electron 的桌面端双 AI 协同助手，将豆包与 DeepSeek 网页版接入同一对话流，实现全自动串行群聊。</b></p>
+  <h1>爱聊 (WeChat-ai)</h1>
+  <p><b>洽谈即爱聊。</b></p>
 </div>
 
 <br>
@@ -19,7 +19,7 @@
 <div align="center">
   <a href="#概述">概述</a> &nbsp;•&nbsp;
   <a href="#核心特性">核心特性</a> &nbsp;•&nbsp;
-  <a href="#架构与原理">架构与原理</a> &nbsp;•&nbsp;
+  <a href="#架构与原理">框架与原理</a> &nbsp;•&nbsp;
   <a href="#快速开始">快速开始</a> &nbsp;•&nbsp;
   <a href="#项目结构">项目结构</a> &nbsp;•&nbsp;
   <a href="#配置与扩展">配置与扩展</a> &nbsp;•&nbsp;
@@ -33,7 +33,7 @@
 
 ## 概述
 
-**爱聊 (WeChat.ai)** 是一个完全运行在本地桌面端的双 AI 协同应用（基于 Electron）。
+**爱聊 (WeChat-ai)** 是一个基于 Electron框架搭建的双 AI 同步对话的桌面应用
 
 它不调用底层 API、不依赖官方 SDK、无需配置 API Key 或服务器。其核心机制是通过后台静默加载豆包与 DeepSeek 网页版，利用自动化脚本模拟输入、触发发送、监听 DOM 流式回复，并将结果转发至另一端，实现“豆包 → DeepSeek”的自动接力群聊。
 
