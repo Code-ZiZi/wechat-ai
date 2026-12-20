@@ -3,210 +3,722 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>爱聊 (WeChat.ai) - 洽谈即爱聊</title>
+<title>爱聊 (WeChat-ai) — 有AI即爱聊 | 双AI接力群聊与自动化消息转发</title>
 <style>
   :root {
-    --accent: #07c160; --accent-hover: #06ad56;
-    --bg: #ffffff; --bg-secondary: #f5f5f7;
-    --text-main: #111111; --text-secondary: #666666; --text-tertiary: #999999;
-    --border: #e5e5e5; --nav-h: 64px; --max-width: 1200px;
-    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* Color Tokens - 视觉降噪 */
+    --accent: #07c160;
+    --accent-hover: #06ad56;
+    --accent-soft: rgba(7, 193, 96, 0.1);
+    --bg: #ffffff;
+    --bg-subtle: #f7f7f8;
+    --bg-card: #ffffff;
+    --text-main: #111214;
+    --text-secondary: #5c6066;
+    --text-tertiary: #8c9096;
+    --border-subtle: rgba(0, 0, 0, 0.07);
+    --nav-bg: rgba(255, 255, 255, 0.86);
+
+    /* Typography */
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* 4px Grid Spacing System */
+    --s-1: 4px;
+    --s-2: 8px;
+    --s-3: 12px;
+    --s-4: 16px;
+    --s-5: 20px;
+    --s-6: 24px;
+    --s-8: 32px;
+    --s-10: 40px;
+    --s-12: 48px;
+    --s-16: 64px;
+    --s-20: 80px;
+    --s-24: 96px;
+
+    --max-width: 1120px;
+    --nav-h: 64px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
   }
+
   [data-theme="dark"] {
-    --bg: #000000; --bg-secondary: #1c1c1e;
-    --text-main: #f5f5f7; --text-secondary: #a1a1a6; --text-tertiary: #666666; --border: #333333;
+    --accent: #22c55e;
+    --accent-hover: #16a34a;
+    --accent-soft: rgba(34, 197, 94, 0.14);
+    --bg: #09090b;
+    --bg-subtle: #121316;
+    --bg-card: #16181b;
+    --text-main: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-tertiary: #71717a;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --nav-bg: rgba(9, 9, 11, 0.86);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; font-variant-numeric: tabular-nums; }
   body {
-    margin: 0; font-family: var(--font); font-size: 16px; color: var(--text-main); background: var(--bg);
-    -webkit-font-smoothing: antialiased; transition: background 0.3s, color 0.3s; overflow-x: hidden;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-main);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s ease, color 0.2s ease;
   }
   a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; display: block; }
-  .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
-  .section { padding: 120px 0; }
-  .section.bg-alt { background: var(--bg-secondary); }
-  h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.02em; }
-  .section-title { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; margin-bottom: 16px; text-align: center; }
-  .section-subtitle { font-size: 18px; color: var(--text-secondary); line-height: 1.6; max-width: 600px; margin: 0 auto 60px; text-align: center; }
+  h1, h2, h3, h4, p { margin: 0; }
+  h1, h2, h3, h4 { letter-spacing: -0.025em; font-weight: 600; }
+  code, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
+  .container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--s-6);
+  }
+
+  /* Grid System */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+
+  .section {
+    padding: var(--s-20) 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .section.surface {
+    background: var(--bg-subtle);
+    border-top: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .section-header {
+    grid-column: 1 / -1;
+    max-width: 640px;
+    margin-bottom: var(--s-10);
+  }
+  .section-header.center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--s-3);
+  }
+  .section-title {
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.25;
+    margin-bottom: var(--s-3);
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+  }
+
+  /* Navigation */
   .nav {
-    position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 100;
-    background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border); transition: background 0.3s;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
   }
-  [data-theme="dark"] .nav { background: rgba(0, 0, 0, 0.8); }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
-  .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; flex-shrink: 0; }
-  .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 16px; font-weight: bold; }
-  .nav-links { display: flex; gap: 32px; font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: var(--s-6);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    font-weight: 600;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 28px; height: 28px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--s-8);
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
   .nav-links a:hover { color: var(--text-main); }
-  .nav-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
-  .icon-btn { background: transparent; border: none; color: var(--text-secondary); cursor: pointer; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
-  .icon-btn:hover { background: var(--border); color: var(--text-main); }
-  .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .lang-btn { font-size: 13px; font-weight: 600; color: var(--text-secondary); padding: 4px 8px; border-radius: 4px; }
-  .lang-btn:hover { background: var(--border); color: var(--text-main); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: 20px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-  .btn-primary { background: var(--accent); color: #fff; border: none; }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 34px; height: 34px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.15s, color 0.15s;
+  }
+  .icon-btn:hover {
+    background: var(--bg-subtle);
+    color: var(--text-main);
+  }
+  .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    height: 36px;
+    padding: 0 var(--s-4);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+  }
   .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+  }
+  .btn-secondary:hover { background: var(--border-subtle); }
+  .btn-lg {
+    height: 44px;
+    padding: 0 var(--s-6);
+    font-size: 14px;
+  }
 
-  .hero { padding-top: calc(var(--nav-h) + 60px); text-align: center; }
-  .hero-title { font-size: clamp(36px, 6vw, 56px); line-height: 1.2; margin-bottom: 20px; font-weight: 600; }
+  /* Hero */
+  .hero {
+    padding-top: calc(var(--nav-h) + var(--s-20));
+    padding-bottom: var(--s-16);
+  }
+  .hero-top {
+    max-width: 780px;
+    margin: 0 auto var(--s-12);
+    text-align: center;
+  }
+  .slogan-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-1) var(--s-3);
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: var(--s-5);
+  }
+  .hero-title {
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.15;
+    margin-bottom: var(--s-4);
+  }
   .hero-title .accent { color: var(--accent); }
-  .hero-desc { font-size: clamp(15px, 2vw, 18px); color: var(--text-secondary); max-width: 800px; margin: 0 auto 30px; line-height: 1.6; padding: 0 16px; }
-  .philosophy-badges { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; padding: 0 16px; }
-  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 20px; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
-  .badge svg { width: 14px; height: 14px; stroke: var(--accent); }
-
-  .demo-wrapper {
-    margin-top: 40px; padding: 40px 20px 0;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-    border-radius: 40px 40px 0 0; position: relative; overflow: hidden;
-    display: flex; justify-content: center; align-items: flex-end; min-height: 560px;
-    box-shadow: 0 -20px 60px rgba(0,0,0,0.1);
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--text-secondary);
+    margin-bottom: var(--s-6);
   }
-  [data-theme="dark"] .demo-wrapper { background: linear-gradient(135deg, #0a0a0a 0%, #111 100%); }
-
-  #wechat-ai-ui {
-    --fs-base: 13px; --ui-alpha: 1;
-    --bg-msg: rgba(245,245,245, calc(0.4 + 0.6 * var(--ui-alpha)));
-    --bg-input-area: rgba(255,255,255, calc(0.4 + 0.6 * var(--ui-alpha)));
-    --bg-bubble: #ffffff; --bg-bubble-user: #95ec69; --bg-bubble-ds: #e0eaff;
-    --text-main: #2a2a2a; --text-secondary: #666666; --text-tertiary: #999999;
-    --text-bubble: #2a2a2a; --text-bubble-user: #111111; --text-bubble-ds: #1a2340;
-    --border: rgba(0,0,0,0.055); --shadow: 0 10px 36px rgba(0,0,0,0.15);
-
-    position: relative; width: 700px; height: 500px; flex-shrink: 0; max-width: 100%;
-    background: rgba(255,255,255, 0.4); backdrop-filter: blur(24px) saturate(180%);
-    border-radius: 12px 12px 0 0; border: 1px solid rgba(255,255,255,0.2); border-bottom: none;
-    display: flex; flex-direction: column; font-family: var(--font); font-size: var(--fs-base);
-    color: var(--text-main); box-shadow: var(--shadow); overflow: hidden; text-align: left;
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text-tertiary);
+    max-width: 640px;
+    margin: 0 auto var(--s-8);
   }
-  [data-theme="dark"] #wechat-ai-ui {
-    --bg-msg: rgba(21,21,21, 0.8); --bg-input-area: rgba(30,30,30, 0.8);
-    --bg-bubble: #242424; --bg-bubble-user: #07c160; --bg-bubble-ds: #2a3a55;
-    --text-main: #e2e2e2; --text-secondary: #a4a4a4; --text-tertiary: #707070;
-    --text-bubble: #e2e2e2; --text-bubble-user: #000000; --text-bubble-ds: #c8d4e8;
-    --border: rgba(0,0,0,0.55); background: rgba(26,26,26, 0.6); border-color: rgba(255,255,255,0.1);
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--s-3);
+    flex-wrap: wrap;
+    margin-bottom: var(--s-10);
+  }
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-4);
+    max-width: 860px;
+    margin: 0 auto var(--s-12);
+    padding: var(--s-5) var(--s-6);
+    background: var(--bg-subtle);
+    border-radius: var(--radius-md);
+  }
+  .metric-item { text-align: center; }
+  .metric-val {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.2;
+  }
+  .metric-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: var(--s-1);
   }
 
-  .mock-messages { flex: 1; overflow-y: auto; padding: 24px 20px; background-color: var(--bg-msg); display: flex; flex-direction: column; gap: 16px; scroll-behavior: smooth; }
-  .mock-messages::-webkit-scrollbar { width: 6px; }
-  .mock-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-  /* 灵动气泡动画 */
-  .wechat-ai-row { 
-    display: flex; align-items: flex-start; gap: 10px; max-width: 85%; 
-    animation: bubbleIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  /* Demo UI */
+  .demo-frame {
+    background: var(--bg-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--s-6);
+    display: flex;
+    justify-content: center;
   }
-  @keyframes bubbleIn { 
-    0% { opacity: 0; transform: translateY(15px) scale(0.92); } 
-    100% { opacity: 1; transform: translateY(0) scale(1); } 
+  .demo-window {
+    width: 100%;
+    max-width: 720px;
+    height: 480px;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
   }
-  .wechat-ai-row.right { flex-direction: row-reverse; align-self: flex-end; }
+  .demo-titlebar {
+    height: 40px;
+    padding: 0 var(--s-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .demo-dots { display: flex; gap: var(--s-2); }
+  .demo-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--border-subtle); }
+  .demo-status {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-  .wechat-ai-avatar { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; background-size: cover; background-position: center; background-color: #ccc; display: grid; place-items: center; font-size: var(--fs-base); color: #fff; font-weight: bold; }
-  .wechat-ai-user .wechat-ai-avatar { background-color: #e1e1e1; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23a0a0a0"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>'); background-size: 70%; background-repeat: no-repeat; }
-  .wechat-ai-doubao .wechat-ai-avatar { background-image: url('https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/chat/favicon-doubao.png'); }
-  .wechat-ai-deepseek .wechat-ai-avatar { background-image: url('https://avatars.githubusercontent.com/u/148330874?v=4'); }
+  .mock-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--s-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    background: var(--bg);
+  }
+  .wechat-ai-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-3);
+    max-width: 86%;
+  }
+  .wechat-ai-row.right {
+    flex-direction: row-reverse;
+    align-self: flex-end;
+  }
+  .wechat-ai-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--bg-subtle);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .wechat-ai-doubao .wechat-ai-avatar { background: var(--accent-soft); color: var(--accent); }
+  .wechat-ai-deepseek .wechat-ai-avatar { background: var(--bg-subtle); color: var(--text-main); }
 
-  .wechat-ai-msg-content { display: flex; flex-direction: column; gap: 4px; max-width: calc(100% - 48px); }
-  .wechat-ai-bubble { padding: 10px 14px; border-radius: 8px; line-height: 1.55; font-size: var(--fs-base); background: var(--bg-bubble); color: var(--text-bubble); box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
-  .wechat-ai-user .wechat-ai-bubble { background: var(--bg-bubble-user); color: var(--text-bubble-user); }
-  .wechat-ai-deepseek .wechat-ai-bubble { background: var(--bg-bubble-ds); color: var(--text-bubble-ds); }
+  .wechat-ai-msg-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+  }
+  .wechat-ai-sender {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    padding: 0 var(--s-1);
+  }
+  .wechat-ai-bubble {
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    line-height: 1.55;
+    background: var(--bg-subtle);
+    color: var(--text-main);
+  }
+  .wechat-ai-user .wechat-ai-bubble {
+    background: var(--accent);
+    color: #ffffff;
+  }
 
-  /* 思考用时 */
-  .think-time { font-size: 11px; color: var(--text-tertiary); margin-bottom: 2px; padding-left: 2px; }
+  .think-time {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-tertiary);
+    padding-left: var(--s-1);
+  }
 
-  /* 无气泡动画 */
-  .mock-thinking-text { display: flex; align-items: center; padding: 8px 0; color: var(--text-secondary); }
-  .mock-thinking-text .dot { font-size: 20px; line-height: 1; letter-spacing: 2px; }
-  .mock-thinking-text .dot span { transition: color 0.28s ease; color: #cccccc; }
-  .mock-thinking-text .dot span.hi { color: #888888; }
-  [data-theme="dark"] .mock-thinking-text .dot span { color: #4d4d4d; }
-  [data-theme="dark"] .mock-thinking-text .dot span.hi { color: #b0b0b0; }
-  .mock-thinking-text .wave { color: #cccccc; animation: mock-think-sweep 1.8s ease-in-out infinite; font-size: var(--fs-base); letter-spacing: 0.5px; }
-  [data-theme="dark"] .mock-thinking-text .wave { color: #4d4d4d; }
-  @keyframes mock-think-sweep { 0%, 100% { color: #cccccc; } 25%, 55% { color: #888888; } }
-  [data-theme="dark"] @keyframes mock-think-sweep { 0%, 100% { color: #4d4d4d; } 25%, 55% { color: #b0b0b0; } }
+  .mock-thinking-text {
+    display: flex;
+    align-items: center;
+    padding: var(--s-1) 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+  .mock-thinking-text .dot { display: inline-flex; gap: 3px; }
+  .mock-thinking-text .dot span {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--text-tertiary);
+    opacity: 0.3;
+    transition: opacity 0.25s;
+  }
+  .mock-thinking-text .dot span.hi { opacity: 1; }
+  .wave-char {
+    display: inline-block;
+    animation: waveSweep 1.6s ease-in-out infinite;
+  }
+  @keyframes waveSweep {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
 
-  .mock-input-area { background: var(--bg-input-area); border-top: 1px solid var(--border); display: flex; flex-direction: column; }
-  .mock-input-wrap { padding: 8px 16px; height: 120px; display: flex; flex-direction: column; }
-  #mock-input { flex: 1; border: none; outline: none; resize: none; font-size: var(--fs-base); color: var(--text-main); font-family: inherit; line-height: 1.55; background: transparent; }
+  .mock-input-area {
+    border-top: 1px solid var(--border-subtle);
+    padding: var(--s-3) var(--s-4);
+    background: var(--bg-card);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+  #mock-input {
+    width: 100%;
+    height: 54px;
+    border: none;
+    outline: none;
+    resize: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text-main);
+    line-height: 1.5;
+  }
   #mock-input::placeholder { color: var(--text-tertiary); }
-  .mock-actions { display: flex; justify-content: flex-end; padding: 0 16px 12px; }
-  #mock-send { background: rgba(0,0,0,0.045); color: var(--text-tertiary); border: none; padding: 6px 20px; border-radius: 5px; font-size: var(--fs-base); cursor: default; transition: all 0.2s; }
-  [data-theme="dark"] #mock-send { background: rgba(255,255,255,0.06); }
-  #mock-send.active { background: var(--accent); color: #fff; cursor: pointer; }
-  #mock-send.active:hover { background: var(--accent-hover); }
+  .mock-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .input-hint {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-tertiary);
+  }
+  #mock-send {
+    background: var(--bg-subtle);
+    color: var(--text-tertiary);
+    border: none;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: default;
+  }
+  #mock-send.active {
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
 
-  .feature-block { display: flex; align-items: center; gap: 80px; padding: 60px 0; }
-  .feature-block.reverse { flex-direction: row-reverse; }
-  .feature-content { flex: 1; }
-  .feature-content h3 { font-size: 28px; margin-bottom: 20px; line-height: 1.3; font-weight: 600; }
-  .feature-content p { font-size: 16px; color: var(--text-secondary); line-height: 1.8; }
-  .feature-visual { flex: 1.2; background: var(--bg-secondary); border-radius: 24px; padding: 40px; display: flex; justify-content: center; border: 1px solid var(--border); }
-  .feature-visual img { border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); width: 100%; }
+  /* Feature Cards */
+  .feature-card {
+    grid-column: span 4;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: var(--s-6);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+  .surface .feature-card { background: var(--bg-card); }
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+  }
+  .card-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .feature-card h3 { font-size: 17px; }
+  .feature-card p { font-size: 14px; color: var(--text-secondary); flex: 1; }
+  .spec-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--border-subtle);
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+  .spec-list li {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2);
+  }
+  .spec-val { font-family: var(--font-mono); color: var(--text-main); font-weight: 500; }
 
-  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; }
-  .step-item h4 { font-size: 18px; margin: 20px 0 12px; }
-  .step-item p { color: var(--text-secondary); font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
-  .step-num { font-size: 48px; font-weight: 800; color: var(--border); line-height: 1; }
-  .link-btn { color: var(--accent); font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+  /* Architecture Diagram & Table */
+  .arch-box {
+    grid-column: span 7;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    padding: var(--s-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+  .arch-box h3 { font-size: 16px; }
+  .arch-svg-wrap {
+    background: var(--bg-subtle);
+    border-radius: var(--radius-sm);
+    padding: var(--s-4);
+    overflow-x: auto;
+  }
+  .arch-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    font-family: var(--font-mono);
+  }
+
+  .compare-box {
+    grid-column: span 5;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    padding: var(--s-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+  .compare-box h3 { font-size: 16px; }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .compare-table th, .compare-table td {
+    text-align: left;
+    padding: var(--s-3) var(--s-2);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .compare-table th {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+  }
+  .compare-table td:first-child { color: var(--text-secondary); }
+  .compare-table td:last-child {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .compare-table td.muted {
+    font-family: var(--font-sans);
+    color: var(--text-secondary);
+  }
+
+  /* Steps / Install */
+  .step-card {
+    grid-column: span 4;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: var(--s-6);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--s-2);
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .step-card h4 { font-size: 16px; }
+  .step-card p { font-size: 14px; color: var(--text-secondary); flex: 1; }
+  .code-snippet {
+    background: var(--bg-subtle);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-main);
+    overflow-x: auto;
+  }
+  .link-btn {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    margin-top: var(--s-2);
+  }
   .link-btn:hover { text-decoration: underline; }
 
-  .faq-list { max-width: 800px; margin: 0 auto; }
-  .faq-item { border-bottom: 1px solid var(--border); }
-  .faq-question { width: 100%; text-align: left; background: none; border: none; padding: 24px 0; font-size: 17px; font-weight: 500; color: var(--text-main); cursor: pointer; font-family: inherit; display: flex; justify-content: space-between; align-items: center; }
-  .faq-question::after { content: '+'; font-size: 24px; color: var(--text-tertiary); font-weight: 300; transition: transform 0.3s ease; }
-  .faq-item.active .faq-question::after { content: '+'; transform: rotate(45deg); color: var(--text-main); }
-  .faq-answer-wrapper { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+  /* FAQ */
+  .faq-list {
+    grid-column: 3 / 11;
+    display: flex;
+    flex-direction: column;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .faq-item:first-child { border-top: 1px solid var(--border-subtle); }
+  .faq-question {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: var(--s-5) 0;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s-4);
+  }
+  .faq-icon {
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+    transition: transform 0.25s ease;
+  }
+  .faq-item.active .faq-icon { transform: rotate(45deg); color: var(--text-main); }
+  .faq-answer-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.28s ease;
+  }
   .faq-item.active .faq-answer-wrapper { grid-template-rows: 1fr; }
-  .faq-answer-inner { overflow: hidden; color: var(--text-secondary); line-height: 1.7; font-size: 15px; }
-  .faq-answer-inner p { margin: 0 0 24px 0; }
+  .faq-answer-inner {
+    overflow: hidden;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .faq-answer-inner p { padding-bottom: var(--s-5); }
 
-  .footer { border-top: 1px solid var(--border); padding: 40px 0; font-size: 14px; color: var(--text-secondary); }
-  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-  .footer-links { display: flex; gap: 24px; }
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: var(--s-8) 0;
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+  }
+  .footer-links { display: flex; gap: var(--s-6); }
   .footer a:hover { color: var(--text-main); }
 
-  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
   .reveal.in { opacity: 1; transform: translateY(0); }
 
-  @media (max-width: 900px) { 
-    .feature-block, .feature-block.reverse { flex-direction: column; gap: 40px; padding: 30px 0; } 
-    .feature-visual { width: 100%; padding: 20px; } 
+  @media (max-width: 960px) {
+    .feature-card, .step-card { grid-column: span 6; }
+    .arch-box, .compare-box { grid-column: 1 / -1; }
+    .faq-list { grid-column: 1 / -1; }
   }
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .nav-inner { padding: 0 16px; }
-    .nav-actions { gap: 8px; }
-    .nav-actions .btn { padding: 0 14px; font-size: 13px; }
-    .brand { gap: 8px; font-size: 18px; }
-    .brand-mark { width: 28px; height: 28px; font-size: 14px; }
-    .icon-btn { width: 28px; height: 28px; }
-    .icon-btn svg { width: 18px; height: 18px; }
-    .section { padding: 60px 0; }
-    .hero { padding-top: calc(var(--nav-h) + 40px); }
-    .hero-desc { font-size: 15px; }
-    .philosophy-badges { gap: 8px; margin-bottom: 24px; }
-    .badge { padding: 4px 10px; font-size: 12px; }
-    .demo-wrapper { margin-top: 20px; padding: 20px 10px 0; min-height: 460px; border-radius: 20px 20px 0 0; }
-    #wechat-ai-ui { height: 420px; border-radius: 10px 10px 0 0; }
-    .mock-messages { padding: 16px 12px; gap: 12px; }
-    .wechat-ai-avatar { width: 32px; height: 32px; }
-    .wechat-ai-msg-content { max-width: calc(100% - 42px); }
-    .wechat-ai-bubble { font-size: 13px; padding: 8px 12px; }
-    .mock-input-wrap { height: 100px; padding: 8px 12px; }
-    .mock-actions { padding: 0 12px 10px; }
-    .steps-grid { grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
-    .step-item { text-align: center; }
-    .faq-question { padding: 20px 0; font-size: 16px; }
-    .footer-inner { flex-direction: column; text-align: center; justify-content: center; }
-    .footer-links { justify-content: center; }
+  @media (max-width: 680px) {
+    .nav-links, .brand-sub { display: none; }
+    .container { padding: 0 var(--s-4); }
+    .section { padding: var(--s-12) 0; }
+    .hero { padding-top: calc(var(--nav-h) + var(--s-10)); }
+    .hero-metrics { grid-template-columns: repeat(2, 1fr); padding: var(--s-4); }
+    .feature-card, .step-card { grid-column: 1 / -1; }
+    .demo-frame { padding: var(--s-3); }
+    .demo-window { height: 420px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
@@ -214,19 +726,24 @@
 
 <header class="nav">
   <div class="container nav-inner">
-    <a href="#" class="brand"><div class="brand-mark">爱</div><span>爱聊</span></a>
+    <a href="#" class="brand">
+      <div class="brand-mark">爱</div>
+      <span>爱聊</span>
+      <span class="brand-sub">WeChat-ai</span>
+    </a>
     <nav class="nav-links">
       <a href="#features" data-i18n="nav_features">特性</a>
-      <a href="#install" data-i18n="nav_install">安装</a>
+      <a href="#architecture" data-i18n="nav_arch">架构与对比</a>
+      <a href="#install" data-i18n="nav_install">快速开始</a>
       <a href="#faq" data-i18n="nav_faq">常见问题</a>
     </nav>
     <div class="nav-actions">
-      <button class="icon-btn lang-btn" id="lang-toggle">EN</button>
+      <button class="icon-btn" id="lang-toggle" title="Switch Language">EN</button>
       <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
         <svg id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         <svg id="icon-moon" viewBox="0 0 24 24" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
-      <a href="https://github.com/Code-ZiZi/wechat-ai" target="_blank" class="icon-btn" title="Source Code">
+      <a href="https://github.com/Code-ZiZi/wechat-ai" target="_blank" class="icon-btn" title="GitHub Repository">
         <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
       </a>
       <a href="https://raw.githubusercontent.com/Code-ZiZi/wechat-ai/refs/heads/main/wechat-ai-pc.js" class="btn btn-primary download-btn" data-url="https://raw.githubusercontent.com/Code-ZiZi/wechat-ai/refs/heads/main/wechat-ai-pc.js" data-i18n="nav_download">下载脚本</a>
@@ -235,30 +752,58 @@
 </header>
 
 <main>
+  <!-- Hero -->
   <section class="hero">
     <div class="container">
-      <h1 class="hero-title reveal"><span data-i18n="hero_title_1">洽谈即</span><span class="accent" data-i18n="hero_title_2">爱聊</span></h1>
-      
-      <div class="philosophy-badges reveal" style="transition-delay: 0.1s;">
-        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> <span data-i18n="badge_1">零服务器</span></div>
-        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> <span data-i18n="badge_2">无需 API Key</span></div>
-        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> <span data-i18n="badge_3">纯前端驱动</span></div>
+      <div class="hero-top reveal">
+        <div class="slogan-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span data-i18n="slogan_pill">有AI即爱聊</span>
+        </div>
+        <h1 class="hero-title">
+          <span data-i18n="hero_title_1">爱聊</span> <span class="accent">WeChat-ai</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">双AI接力群聊与自动化消息转发</p>
+        <p class="hero-desc" data-i18n="hero_desc">支持 Electron 桌面端与浏览器 UserScript 双形态。不依赖 API Key 或服务端，通过后台隐藏窗口与 DOM 监听实现豆包 → DeepSeek 串行接力对话。</p>
+        <div class="hero-actions">
+          <a href="https://raw.githubusercontent.com/Code-ZiZi/wechat-ai/refs/heads/main/wechat-ai-pc.js" class="btn btn-primary btn-lg download-btn" data-url="https://raw.githubusercontent.com/Code-ZiZi/wechat-ai/refs/heads/main/wechat-ai-pc.js" data-i18n="hero_btn_primary">下载 UserScript</a>
+          <a href="#architecture" class="btn btn-secondary btn-lg" data-i18n="hero_btn_secondary">查看架构与对比</a>
+        </div>
       </div>
 
-      <p class="hero-desc reveal" data-i18n="hero_desc" style="transition-delay: 0.2s;">打破模型边界，让豆包与 DeepSeek 坐进同一个群聊。<br>纯前端驱动，零配置成本，数据绝对隐私。</p>
-      
-      <div class="reveal" style="transition-delay: 0.3s; margin-bottom: 60px;">
-        <a href="https://raw.githubusercontent.com/Code-ZiZi/wechat-ai/refs/heads/main/wechat-ai-pc.js" class="btn btn-primary download-btn" data-url="https://raw.githubusercontent.com/Code-ZiZi/wechat-ai/refs/heads/main/wechat-ai-pc.js" style="height: 48px; padding: 0 32px; font-size: 16px;" data-i18n="hero_btn">立即体验</a>
+      <!-- Metrics -->
+      <div class="hero-metrics reveal">
+        <div class="metric-item">
+          <div class="metric-val">2</div>
+          <div class="metric-label" data-i18n="metric_1">串行接力模型</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">0</div>
+          <div class="metric-label" data-i18n="metric_2">API Key / 服务端</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">3x</div>
+          <div class="metric-label" data-i18n="metric_3">连续无变化稳定判定</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">Alt+W</div>
+          <div class="metric-label" data-i18n="metric_4">桌面端全局唤出</div>
+        </div>
       </div>
 
-      <div class="demo-wrapper reveal" style="transition-delay: 0.4s;">
-        <div id="wechat-ai-ui">
+      <!-- Interactive Demo -->
+      <div class="demo-frame reveal">
+        <div class="demo-window">
+          <div class="demo-titlebar">
+            <div class="demo-dots"><span></span><span></span><span></span></div>
+            <span class="mono">WeChat-ai / Relay Session</span>
+            <div class="demo-status"><span class="status-dot"></span><span class="mono">IPC READY</span></div>
+          </div>
           <div class="mock-messages" id="mock-messages"></div>
           <div class="mock-input-area">
-            <div class="mock-input-wrap">
-              <textarea id="mock-input" placeholder="发送消息..." data-i18n-placeholder="input_placeholder"></textarea>
-            </div>
+            <textarea id="mock-input" placeholder="输入消息，触发 豆包 → DeepSeek 串行接力..." data-i18n-placeholder="input_placeholder"></textarea>
             <div class="mock-actions">
+              <span class="input-hint">Enter 发送 · Shift+Enter 换行</span>
               <button id="mock-send" data-i18n="btn_send">发送</button>
             </div>
           </div>
@@ -267,96 +812,240 @@
     </div>
   </section>
 
-  <section class="section" id="features">
-    <div class="container">
-      <div class="feature-block reveal">
-        <div class="feature-content">
-          <h3 data-i18n="f1_title">原生级桌面体验</h3>
-          <p data-i18n="f1_desc">这不仅是网页浮层，更是对 PC 微信交互范式的深度致敬。完美复刻的标题栏、顺滑的八向缩放、优雅的边缘吸附，以及一键唤出的全局快捷键（Alt+W）。让复杂的 AI 调度，如同与老友交谈般自然。</p>
+  <!-- Features -->
+  <section class="section surface" id="features">
+    <div class="container grid-12">
+      <div class="section-header reveal">
+        <div class="eyebrow">CAPABILITIES</div>
+        <h2 class="section-title" data-i18n="features_title">核心机制与工程特性</h2>
+        <p class="section-desc" data-i18n="features_desc">基于预加载脚本与主进程 IPC 路由，保证 DOM 挂载、受控组件赋值与流式回复抓取的稳定性。</p>
+      </div>
+
+      <article class="feature-card reveal">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
         </div>
-        <div class="feature-visual"><img src="https://github.com/user-attachments/assets/6f9e262a-3d0d-4b03-9626-eff524e88c16" alt="Window"></div>
+        <h3 data-i18n="f1_title">隐藏窗口与原生窗口管理</h3>
+        <p data-i18n="f1_desc">主进程创建不可见 BrowserWindow 静默加载豆包与 DeepSeek 网页版，禁用 backgroundThrottling 防止后台定时器节流，支持无边框标题栏、八向缩放与 Alt+W 全局快捷键。</p>
+        <ul class="spec-list">
+          <li><span data-i18n="f1_s1_k">后台节流控制</span><span class="spec-val">backgroundThrottling: false</span></li>
+          <li><span data-i18n="f1_s2_k">会话持久化</span><span class="spec-val">Session / Cookie</span></li>
+        </ul>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="3"/></svg>
+        </div>
+        <h3 data-i18n="f2_title">DOM 挂载监听与串行接力</h3>
+        <p data-i18n="f2_desc">通过 MutationObserver (waitForElement) 等待 React 节点渲染后注入文本。记录发送前节点数量 initialCount，仅轮询新增节点，连续 3 次文本无变化判定生成结束并转发至另一端。</p>
+        <ul class="spec-list">
+          <li><span data-i18n="f2_s1_k">受控组件写入</span><span class="spec-val">prototype value setter</span></li>
+          <li><span data-i18n="f2_s2_k">稳定判定阈值</span><span class="spec-val">3 consecutive checks</span></li>
+        </ul>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 data-i18n="f3_title">零后端与本地存储</h3>
+        <p data-i18n="f3_desc">不调用底层 SDK，不发送数据至第三方服务器。UserScript 模式通过 GM_setValue 保存配置与自定义主题；Electron 模式直接复用本地浏览器持久化会话。</p>
+        <ul class="spec-list">
+          <li><span data-i18n="f3_s1_k">对话轮次控制</span><span class="spec-val">DEFAULT_MAX_ROUNDS</span></li>
+          <li><span data-i18n="f3_s2_k">长度限制</span><span class="spec-val">DEFAULT_MAX_CHARS</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Architecture & Comparison -->
+  <section class="section" id="architecture">
+    <div class="container grid-12">
+      <div class="section-header reveal">
+        <div class="eyebrow">ARCHITECTURE & BENCHMARK</div>
+        <h2 class="section-title" data-i18n="arch_title">双引擎架构与方案对比</h2>
+        <p class="section-desc" data-i18n="arch_desc">相比传统 API 接入方案，通过 Web 自动化与 IPC 转发降低配置成本，同时保留完整模型能力。</p>
+      </div>
+
+      <div class="arch-box reveal">
+        <h3 data-i18n="arch_diagram_title">Electron / UserScript 双窗口接力流程</h3>
+        <div class="arch-svg-wrap">
+          <svg class="arch-svg" viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <!-- Main Process -->
+            <rect x="170" y="16" width="300" height="58" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75"/>
+            <text x="320" y="40" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">Electron Main Process (main.js)</text>
+            <text x="320" y="58" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.65">Window Management · IPC Routing</text>
+
+            <!-- Arrows down -->
+            <line x1="260" y1="74" x2="150" y2="118" stroke="currentColor" stroke-width="1.25" opacity="0.5" marker-end="url(#arrow)"/>
+            <line x1="380" y1="74" x2="490" y2="118" stroke="currentColor" stroke-width="1.25" opacity="0.5" marker-end="url(#arrow)"/>
+
+            <!-- Doubao -->
+            <rect x="24" y="122" width="240" height="72" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75"/>
+            <text x="144" y="146" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">Doubao Hidden Window</text>
+            <text x="144" y="164" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.65">preload_doubao.js</text>
+            <text x="144" y="180" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.65">waitForElement → inject → poll</text>
+
+            <!-- DeepSeek -->
+            <rect x="376" y="122" width="240" height="72" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75"/>
+            <text x="496" y="146" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">DeepSeek Hidden Window</text>
+            <text x="496" y="164" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.65">preload_deepseek.js</text>
+            <text x="496" y="180" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.65">React setter → submit → poll</text>
+
+            <!-- Relay Arrow -->
+            <path d="M 264 158 L 376 158" stroke="currentColor" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.55" marker-end="url(#arrow)"/>
+            <text x="320" y="150" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.75">chat-reply</text>
+
+            <!-- Converge to UI -->
+            <line x1="144" y1="194" x2="260" y2="244" stroke="currentColor" stroke-width="1.25" opacity="0.5" marker-end="url(#arrow)"/>
+            <line x1="496" y1="194" x2="380" y2="244" stroke="currentColor" stroke-width="1.25" opacity="0.5" marker-end="url(#arrow)"/>
+
+            <!-- Renderer -->
+            <rect x="170" y="248" width="300" height="50" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.85"/>
+            <text x="320" y="270" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">Renderer Process (index.html)</text>
+            <text x="320" y="286" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.65">UI Bubbles · Thinking State · startDeepseek()</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="compare-box reveal">
+        <h3 data-i18n="compare_title">接入方式数据对比</h3>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_item">维度</th>
+              <th data-i18n="th_trad">传统 API 接入</th>
+              <th>WeChat-ai</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="tr1_k">认证配置</td>
+              <td class="muted">API Key + 计费</td>
+              <td data-i18n="tr1_v">网页登录态复用</td>
+            </tr>
+            <tr>
+              <td data-i18n="tr2_k">服务端依赖</td>
+              <td class="muted">需中转/代理</td>
+              <td data-i18n="tr2_v">0 服务端</td>
+            </tr>
+            <tr>
+              <td data-i18n="tr3_k">部署耗时</td>
+              <td class="muted">≥ 10 min</td>
+              <td>&lt; 1 min</td>
+            </tr>
+            <tr>
+              <td data-i18n="tr4_k">数据留存</td>
+              <td class="muted">云端/服务端</td>
+              <td data-i18n="tr4_v">本地 GM_setValue</td>
+            </tr>
+            <tr>
+              <td data-i18n="tr5_k">接力机制</td>
+              <td class="muted" data-i18n="tr5_trad">手动复制上下文</td>
+              <td>IPC / DOM Relay</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section class="section bg-alt">
-    <div class="container">
-      <div class="feature-block reverse reveal">
-        <div class="feature-content">
-          <h3 data-i18n="f2_title">异构大模型协同</h3>
-          <p data-i18n="f2_desc">打破单体 AI 的思维局限。基于前端 DOM 监听与上下文转发机制，DeepSeek 与豆包能够在同一群聊内无缝接力。一个负责深度推演，一个负责灵感发散，为你提供多维度的思考视角。</p>
+  <!-- Install -->
+  <section class="section surface" id="install">
+    <div class="container grid-12">
+      <div class="section-header center reveal">
+        <div class="eyebrow">DEPLOYMENT</div>
+        <h2 class="section-title" data-i18n="install_title">快速开始</h2>
+        <p class="section-desc" data-i18n="install_desc">支持浏览器 UserScript 直接导入，或使用 Node.js 18/20 运行 Electron 桌面端。</p>
+      </div>
+
+      <div class="step-card reveal">
+        <div class="step-head">
+          <span class="step-num">STEP 01</span>
         </div>
-        <div class="feature-visual"><img src="https://github.com/user-attachments/assets/688cbee9-ad27-4bd9-b1eb-e369bd7af9e0" alt="Dual AI"></div>
+        <h4 data-i18n="step1_title">安装脚本管理器 / 依赖</h4>
+        <p data-i18n="step1_desc">浏览器端安装 Tampermonkey 或 Violentmonkey；桌面端需 Node.js LTS 18.x / 20.x 并配置 .npmrc 镜像。</p>
+        <div class="code-snippet">npm install electron --save-dev</div>
+        <a href="https://www.tampermonkey.net/" target="_blank" class="link-btn" data-i18n="step1_btn">获取 Tampermonkey →</a>
+      </div>
+
+      <div class="step-card reveal">
+        <div class="step-head">
+          <span class="step-num">STEP 02</span>
+        </div>
+        <h4 data-i18n="step2_title">导入脚本或首次登录</h4>
+        <p data-i18n="step2_desc">油猴端新建脚本并粘贴内容；Electron 端首次启动将 show: false 改为 show: true 完成扫码或手机号登录。</p>
+        <div class="code-snippet">show: true → 登录 → show: false</div>
+        <a href="https://raw.githubusercontent.com/Code-ZiZi/wechat-ai/refs/heads/main/wechat-ai-pc.js" class="link-btn download-btn" data-url="https://raw.githubusercontent.com/Code-ZiZi/wechat-ai/refs/heads/main/wechat-ai-pc.js" data-i18n="step2_btn">下载脚本文件 →</a>
+      </div>
+
+      <div class="step-card reveal">
+        <div class="step-head">
+          <span class="step-num">STEP 03</span>
+        </div>
+        <h4 data-i18n="step3_title">启动双模型接力</h4>
+        <p data-i18n="step3_desc">同时打开豆包与 DeepSeek 网页端并保持登录态。输入消息后按 Enter，豆包输出完毕后自动转发 DeepSeek 回复。</p>
+        <div class="code-snippet">npm start · Alt+W 唤出</div>
+        <a href="https://www.doubao.com/" target="_blank" class="link-btn" data-i18n="step3_btn">打开豆包网页版 →</a>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="feature-block reveal">
-        <div class="feature-content">
-          <h3 data-i18n="f3_title">纯前端极客方案</h3>
-          <p data-i18n="f3_desc">零后端依赖，零 API 成本。不调用底层 SDK，不发送任何数据至第三方服务器。所有消息、配置与自定义样式，均通过 GM_setValue 保存在本地，捍卫你的绝对隐私。</p>
-        </div>
-        <div class="feature-visual"><img src="https://github.com/user-attachments/assets/03bd5e42-1978-4dc1-bb09-353c2027dc82" alt="Theme"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section bg-alt" id="install">
-    <div class="container">
-      <h2 class="section-title reveal" data-i18n="install_title">三步开始使用</h2>
-      <p class="section-subtitle reveal" data-i18n="install_subtitle">无需任何 API Key，基于浏览器用户脚本运行。</p>
-      <div class="steps-grid reveal">
-        <div class="step-item">
-          <div class="step-num">01</div>
-          <h4 data-i18n="step1_title">安装管理器</h4>
-          <p data-i18n="step1_desc">在你的浏览器中安装 Tampermonkey 或 Violentmonkey 扩展程序。</p>
-          <a href="https://www.tampermonkey.net/" target="_blank" class="link-btn" data-i18n="step1_btn">前往安装 →</a>
-        </div>
-        <div class="step-item">
-          <div class="step-num">02</div>
-          <h4 data-i18n="step2_title">下载并导入</h4>
-          <p data-i18n="step2_desc">下载爱聊脚本文件，复制其内容并粘贴到管理器的“添加新脚本”中保存。</p>
-          <a href="https://raw.githubusercontent.com/Code-ZiZi/wechat-ai/refs/heads/main/wechat-ai-pc.js" class="link-btn download-btn" data-url="https://raw.githubusercontent.com/Code-ZiZi/wechat-ai/refs/heads/main/wechat-ai-pc.js" data-i18n="step2_btn">下载脚本 →</a>
-        </div>
-        <div class="step-item">
-          <div class="step-num">03</div>
-          <h4 data-i18n="step3_title">开启双模型</h4>
-          <p data-i18n="step3_desc">打开豆包与 DeepSeek 的网页版，爱聊窗口将自动浮现，输入消息即可群聊。</p>
-          <a href="https://www.doubao.com/" target="_blank" class="link-btn" data-i18n="step3_btn">打开豆包 →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <!-- FAQ -->
   <section class="section" id="faq">
-    <div class="container reveal">
-      <h2 class="section-title" data-i18n="faq_title">常见问题</h2>
-      <div class="faq-list">
+    <div class="container grid-12">
+      <div class="section-header center reveal">
+        <div class="eyebrow">FAQ</div>
+        <h2 class="section-title" data-i18n="faq_title">常见问题</h2>
+      </div>
+      <div class="faq-list reveal">
         <div class="faq-item">
-          <button class="faq-question" data-i18n="faq1_q">需要 API Key 或付费吗？</button>
-          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq1_a">不需要。爱聊的核心机制是通过前端脚本模拟用户的真实输入与点击事件，直接操控网页版，因此完全免费。</p></div></div>
+          <button class="faq-question">
+            <span data-i18n="faq1_q">需要 API Key 或额外费用吗？</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq1_a">不需要。应用不调用底层 API 或官方 SDK，直接通过隐藏窗口加载网页版并模拟输入与发送事件，复用网页端现有会话。</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" data-i18n="faq2_q">我的聊天记录会被上传吗？</button>
-          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq2_a">绝对不会。整个项目零后端依赖，所有对话记录、背景图与偏好设置均通过 GM_setValue 保存在你的浏览器本地。清除浏览器缓存或卸载脚本即彻底删除。</p></div></div>
+          <button class="faq-question">
+            <span data-i18n="faq2_q">聊天记录会发送到第三方服务器吗？</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq2_a">不会。项目无自建后端，消息仅在本地主进程 IPC 与两个隐藏网页窗口间转发；配置与自定义样式通过 GM_setValue 保存在本地浏览器。</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" data-i18n="faq3_q">向上滑动消息列表会发生什么？</button>
-          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq3_a">这会触发重载机制，刷新当前所在的豆包或 DeepSeek 网页。建议仅在双 AI 对话卡住、需要重新建立连接时使用。请注意这会导致未发送的草稿丢失。</p></div></div>
+          <button class="faq-question">
+            <span data-i18n="faq3_q">首次 npm start 下载 Electron 缓慢或卡住如何处理？</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq3_a">在项目根目录创建 .npmrc 配置国内镜像源（electron_mirror 与 electron_builder_binaries_mirror），清理 LOCALAPPDATA\electron\Cache 后重新安装。</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" data-i18n="faq4_q">支持哪些设备和浏览器？</button>
-          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq4_a">PC 端推荐使用 Edge 或 Chrome 浏览器并安装 Tampermonkey 插件；移动端（Android）推荐使用 Via 浏览器。不支持直接作为 Chrome 扩展安装，必须以 UserScript 形式导入。</p></div></div>
+          <button class="faq-question">
+            <span data-i18n="faq4_q">提示“未找到输入框”或回复异常怎么排查？</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq4_a">检查隐藏窗口是否完成登录、网页是否出现人机校验，并在 main.js 中临时启用 openDevTools({ mode: 'detach' }) 查看控制台日志。</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" data-i18n="faq5_q">使用此脚本会导致 AI 账号被封禁吗？</button>
-          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq5_a">原理是模拟真实用户的输入与点击事件，并非爬取后端接口，请求特征与普通用户操作无异。但仍建议控制使用频率，避免高频自动刷屏——这是所有自动化方案的通用建议。</p></div></div>
+          <button class="faq-question">
+            <span data-i18n="faq5_q">如何控制对话轮数与单次字数？</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq5_a">在脚本头部配置中调整 DEFAULT_MAX_ROUNDS（默认 1 次往返）与 DEFAULT_MAX_CHARS（限制单次回复字符数），避免高频刷屏。</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" data-i18n="faq6_q">如何控制 AI 对话的轮数？</button>
-          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq6_a">在脚本源码的头部常量配置中，可以找到 DEFAULT_MAX_ROUNDS 变量。默认值为 1，代表豆包与 DeepSeek 进行一次往返。你可以根据需求将其修改为更大的数字，同时也可通过 DEFAULT_MAX_CHARS 限制单次回复的字数以防刷屏。</p></div></div>
+          <button class="faq-question">
+            <span data-i18n="faq6_q">关闭窗口后程序是否在后台驻留？</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-answer-wrapper"><div class="faq-answer-inner"><p data-i18n="faq6_a">当前桌面端点击关闭即退出；可通过 Electron Tray 与 globalShortcut 扩展最小化托盘驻留与快捷键唤出。</p></div></div>
         </div>
       </div>
     </div>
@@ -365,10 +1054,11 @@
 
 <footer class="footer">
   <div class="container footer-inner">
-    <div data-i18n="footer_text">©2026 爱聊 · 由 程滋滋 开发</div>
+    <div data-i18n="footer_text">© 2026 爱聊 WeChat-ai · MIT License · 程滋滋</div>
     <div class="footer-links">
-      <a href="https://github.com/Code-ZiZi/wechat-ai/issues" target="_blank" data-i18n="footer_issue">提交反馈</a>
-      <a href="https://github.com/Code-ZiZi/wechat-ai/releases" target="_blank" data-i18n="footer_log">完整日志</a>
+      <a href="https://github.com/Code-ZiZi/wechat-ai/issues" target="_blank" data-i18n="footer_issue">Issues</a>
+      <a href="https://github.com/Code-ZiZi/wechat-ai/releases" target="_blank" data-i18n="footer_log">Changelog</a>
+      <a href="https://github.com/Code-ZiZi/wechat-ai" target="_blank">GitHub</a>
     </div>
   </div>
 </footer>
@@ -376,62 +1066,170 @@
 <script>
   const i18n = {
     zh: {
-      nav_features: "特性", nav_install: "安装", nav_faq: "常见问题", nav_download: "下载脚本",
-      hero_title_1: "洽谈即", hero_title_2: "爱聊", hero_btn: "立即体验",
-      badge_1: "零服务器", badge_2: "无需 API Key", badge_3: "纯前端驱动",
-      hero_desc: "打破模型边界，让豆包与 DeepSeek 坐进同一个群聊。<br>纯前端驱动，零配置成本，数据绝对隐私。",
-      input_placeholder: "发送消息...", btn_send: "发送",
-      f1_title: "原生级桌面体验", f1_desc: "这不仅是网页浮层，更是对 PC 微信交互范式的深度致敬。完美复刻的标题栏、顺滑的八向缩放、优雅的边缘吸附，以及一键唤出的全局快捷键（Alt+W）。让复杂的 AI 调度，如同与老友交谈般自然。",
-      f2_title: "异构大模型协同", f2_desc: "打破单体 AI 的思维局限。基于前端 DOM 监听与上下文转发机制，DeepSeek 与豆包能够在同一群聊内无缝接力。一个负责深度推演，一个负责灵感发散，为你提供多维度的思考视角。",
-      f3_title: "纯前端极客方案", f3_desc: "零后端依赖，零 API 成本。不调用底层 SDK，不发送任何数据至第三方服务器。所有消息、配置与自定义样式，均通过 GM_setValue 保存在本地，捍卫你的绝对隐私。",
-      install_title: "三步开始使用", install_subtitle: "无需任何 API Key，基于浏览器用户脚本运行。",
-      step1_title: "安装管理器", step1_desc: "在你的浏览器中安装 Tampermonkey 或 Violentmonkey 扩展程序。", step1_btn: "前往安装 →",
-      step2_title: "下载并导入", step2_desc: "下载爱聊脚本文件，复制其内容并粘贴到管理器的“添加新脚本”中保存。", step2_btn: "下载脚本 →",
-      step3_title: "开启双模型", step3_desc: "打开豆包与 DeepSeek 的网页版，爱聊窗口将自动浮现，输入消息即可群聊。", step3_btn: "打开豆包 →",
+      nav_features: "特性",
+      nav_arch: "架构与对比",
+      nav_install: "快速开始",
+      nav_faq: "常见问题",
+      nav_download: "下载脚本",
+      slogan_pill: "有AI即爱聊",
+      hero_title_1: "爱聊",
+      hero_subtitle: "双AI接力群聊与自动化消息转发",
+      hero_desc: "支持 Electron 桌面端与浏览器 UserScript 双形态。不依赖 API Key 或服务端，通过后台隐藏窗口与 DOM 监听实现豆包 → DeepSeek 串行接力对话。",
+      hero_btn_primary: "下载 UserScript",
+      hero_btn_secondary: "查看架构与对比",
+      metric_1: "串行接力模型",
+      metric_2: "API Key / 服务端",
+      metric_3: "连续无变化稳定判定",
+      metric_4: "桌面端全局唤出",
+      input_placeholder: "输入消息，触发 豆包 → DeepSeek 串行接力...",
+      btn_send: "发送",
+      features_title: "核心机制与工程特性",
+      features_desc: "基于预加载脚本与主进程 IPC 路由，保证 DOM 挂载、受控组件赋值与流式回复抓取的稳定性。",
+      f1_title: "隐藏窗口与原生窗口管理",
+      f1_desc: "主进程创建不可见 BrowserWindow 静默加载豆包与 DeepSeek 网页版，禁用 backgroundThrottling 防止后台定时器节流，支持无边框标题栏、八向缩放与 Alt+W 全局快捷键。",
+      f1_s1_k: "后台节流控制",
+      f1_s2_k: "会话持久化",
+      f2_title: "DOM 挂载监听与串行接力",
+      f2_desc: "通过 MutationObserver (waitForElement) 等待 React 节点渲染后注入文本。记录发送前节点数量 initialCount，仅轮询新增节点，连续 3 次文本无变化判定生成结束并转发至另一端。",
+      f2_s1_k: "受控组件写入",
+      f2_s2_k: "稳定判定阈值",
+      f3_title: "零后端与本地存储",
+      f3_desc: "不调用底层 SDK，不发送数据至第三方服务器。UserScript 模式通过 GM_setValue 保存配置与自定义主题；Electron 模式直接复用本地浏览器持久化会话。",
+      f3_s1_k: "对话轮次控制",
+      f3_s2_k: "长度限制",
+      arch_title: "双引擎架构与方案对比",
+      arch_desc: "相比传统 API 接入方案，通过 Web 自动化与 IPC 转发降低配置成本，同时保留完整模型能力。",
+      arch_diagram_title: "Electron / UserScript 双窗口接力流程",
+      compare_title: "接入方式数据对比",
+      th_item: "维度",
+      th_trad: "传统 API 接入",
+      tr1_k: "认证配置",
+      tr1_v: "网页登录态复用",
+      tr2_k: "服务端依赖",
+      tr2_v: "0 服务端",
+      tr3_k: "部署耗时",
+      tr4_k: "数据留存",
+      tr4_v: "本地 GM_setValue",
+      tr5_k: "接力机制",
+      tr5_trad: "手动复制上下文",
+      install_title: "快速开始",
+      install_desc: "支持浏览器 UserScript 直接导入，或使用 Node.js 18/20 运行 Electron 桌面端。",
+      step1_title: "安装脚本管理器 / 依赖",
+      step1_desc: "浏览器端安装 Tampermonkey 或 Violentmonkey；桌面端需 Node.js LTS 18.x / 20.x 并配置 .npmrc 镜像。",
+      step1_btn: "获取 Tampermonkey →",
+      step2_title: "导入脚本或首次登录",
+      step2_desc: "油猴端新建脚本并粘贴内容；Electron 端首次启动将 show: false 改为 show: true 完成扫码或手机号登录。",
+      step2_btn: "下载脚本文件 →",
+      step3_title: "启动双模型接力",
+      step3_desc: "同时打开豆包与 DeepSeek 网页端并保持登录态。输入消息后按 Enter，豆包输出完毕后自动转发 DeepSeek 回复。",
+      step3_btn: "打开豆包网页版 →",
       faq_title: "常见问题",
-      faq1_q: "需要 API Key 或付费吗？", faq1_a: "不需要。爱聊的核心机制是通过前端脚本模拟用户的真实输入与点击事件，直接操控网页版，因此完全免费。",
-      faq2_q: "我的聊天记录会被上传吗？", faq2_a: "绝对不会。整个项目零后端依赖，所有对话记录、背景图与偏好设置均通过 GM_setValue 保存在你的浏览器本地。清除浏览器缓存或卸载脚本即彻底删除。",
-      faq3_q: "向上滑动消息列表会发生什么？", faq3_a: "这会触发重载机制，刷新当前所在的豆包或 DeepSeek 网页。建议仅在双 AI 对话卡住、需要重新建立连接时使用。请注意这会导致未发送的草稿丢失。",
-      faq4_q: "支持哪些设备和浏览器？", faq4_a: "PC 端推荐使用 Edge 或 Chrome 浏览器并安装 Tampermonkey 插件；移动端（Android）推荐使用 Via 浏览器。不支持直接作为 Chrome 扩展安装，必须以 UserScript 形式导入。",
-      faq5_q: "使用此脚本会导致 AI 账号被封禁吗？", faq5_a: "原理是模拟真实用户的输入与点击事件，并非爬取后端接口，请求特征与普通用户操作无异。但仍建议控制使用频率，避免高频自动刷屏——这是所有自动化方案的通用建议。",
-      faq6_q: "如何控制 AI 对话的轮数？", faq6_a: "在脚本源码的头部常量配置中，可以找到 DEFAULT_MAX_ROUNDS 变量。默认值为 1，代表豆包与 DeepSeek 进行一次往返。你可以根据需求将其修改为更大的数字，同时也可通过 DEFAULT_MAX_CHARS 限制单次回复的字数以防刷屏。",
-      footer_text: "©2026 爱聊 · 由 程滋滋 开发", footer_issue: "提交反馈", footer_log: "完整日志",
-      think_time: "已思考（用时 {t} 秒）",
-      mock_u1: "你们俩能互相看到对方说话吗？",
-      mock_d1: "能看到。DeepSeek 刚才建议我的那句 Slogan 就很不错，符合你们人类常说的‘协同效应’。",
-      mock_s1: "哈哈，豆包过奖了。其实这种多模型接力最神奇的地方在于，我们可以互补盲区，给出更多维度的视角。",
-      mock_d2: "没错。刚才 DeepSeek 提到的‘互补盲区’，我也很赞同。你需要我们合作写一段代码试试吗？",
-      mock_s2: "可以，你把前端代码写出来，我来帮你审查安全性和边界条件，咱们分工合作。",
-      think_d: "思考中...", think_s: "深度思考中"
+      faq1_q: "需要 API Key 或额外费用吗？",
+      faq1_a: "不需要。应用不调用底层 API 或官方 SDK，直接通过隐藏窗口加载网页版并模拟输入与发送事件，复用网页端现有会话。",
+      faq2_q: "聊天记录会发送到第三方服务器吗？",
+      faq2_a: "不会。项目无自建后端，消息仅在本地主进程 IPC 与两个隐藏网页窗口间转发；配置与自定义样式通过 GM_setValue 保存在本地浏览器。",
+      faq3_q: "首次 npm start 下载 Electron 缓慢或卡住如何处理？",
+      faq3_a: "在项目根目录创建 .npmrc 配置国内镜像源（electron_mirror 与 electron_builder_binaries_mirror），清理 LOCALAPPDATA\\electron\\Cache 后重新安装。",
+      faq4_q: "提示“未找到输入框”或回复异常怎么排查？",
+      faq4_a: "检查隐藏窗口是否完成登录、网页是否出现人机校验，并在 main.js 中临时启用 openDevTools({ mode: 'detach' }) 查看控制台日志。",
+      faq5_q: "如何控制对话轮数与单次字数？",
+      faq5_a: "在脚本头部配置中调整 DEFAULT_MAX_ROUNDS（默认 1 次往返）与 DEFAULT_MAX_CHARS（限制单次回复字符数），避免高频刷屏。",
+      faq6_q: "关闭窗口后程序是否在后台驻留？",
+      faq6_a: "当前桌面端点击关闭即退出；可通过 Electron Tray 与 globalShortcut 扩展最小化托盘驻留与快捷键唤出。",
+      footer_text: "© 2026 爱聊 WeChat-ai · MIT License · 程滋滋",
+      footer_issue: "Issues",
+      footer_log: "Changelog",
+      think_time: "耗时 {t}s",
+      mock_u1: "对比一下传统 API 接入与本地方案的区别。",
+      mock_d1: "传统 API 需配置 Key 与服务端；本方案直接复用登录态，零服务端且支持本地存储。",
+      mock_s1: "补充：主进程通过 IPC 转发，仅轮询新增 DOM 节点，连续 3 次文本稳定即判定结束。",
+      mock_d2: "上下文已同步。可继续输入消息测试串行接力。",
+      mock_s2: "豆包输出稳定后，当前文本将作为上下文写入 DeepSeek 受控组件并等待回复。",
+      think_d: "正在等待豆包流式输出稳定",
+      think_s: "DeepSeek 深度思考中"
     },
     en: {
-      nav_features: "Features", nav_install: "Install", nav_faq: "FAQ", nav_download: "Download",
-      hero_title_1: "Chat is ", hero_title_2: "WeChat.ai", hero_btn: "Try it Now",
-      badge_1: "No Server", badge_2: "No API Key", badge_3: "Pure Frontend",
-      hero_desc: "Break model boundaries. Put Doubao and DeepSeek in one group chat.<br>Pure frontend, zero config, absolute privacy.",
-      input_placeholder: "Type a message...", btn_send: "Send",
-      f1_title: "Native Window Experience", f1_desc: "Not just a web popup, but a deep tribute to PC WeChat. Flawless title bar, 8-way resize, elegant edge snapping, and Alt+W summon. Making complex AI scheduling feel natural.",
-      f2_title: "Heterogeneous AI Collaboration", f2_desc: "Break single AI limits. Based on DOM observation and context forwarding, DeepSeek and Doubao seamlessly relay in one chat. One for deep reasoning, the other for inspiration.",
-      f3_title: "Pure Frontend Geek Solution", f3_desc: "Zero backend, zero API cost. No SDK, no data sent to third-party servers. All messages and configs are saved locally via GM_setValue, safeguarding your absolute privacy.",
-      install_title: "Get Started", install_subtitle: "No API Key needed. Runs on browser userscripts.",
-      step1_title: "Install Manager", step1_desc: "Install Tampermonkey or Violentmonkey extension in your browser.", step1_btn: "Install Now →",
-      step2_title: "Download Script", step2_desc: "Download the script and paste its content into your manager.", step2_btn: "Download →",
-      step3_title: "Open AI Tabs", step3_desc: "Open Doubao and DeepSeek, the window will appear automatically.", step3_btn: "Open Doubao →",
+      nav_features: "Features",
+      nav_arch: "Architecture",
+      nav_install: "Quick Start",
+      nav_faq: "FAQ",
+      nav_download: "Download",
+      slogan_pill: "AI Means AIChat",
+      hero_title_1: "AIChat",
+      hero_subtitle: "Dual-AI Relay Group Chat & Automated Message Forwarding",
+      hero_desc: "Available as an Electron desktop app and browser UserScript. Zero API keys or servers; sequential Doubao → DeepSeek relay via hidden windows and DOM observation.",
+      hero_btn_primary: "Download UserScript",
+      hero_btn_secondary: "View Architecture",
+      metric_1: "Sequential Relay Models",
+      metric_2: "API Key / Server Needed",
+      metric_3: "Stable Poll Checks",
+      metric_4: "Desktop Global Shortcut",
+      input_placeholder: "Type a message to trigger Doubao → DeepSeek relay...",
+      btn_send: "Send",
+      features_title: "Core Mechanisms & Engineering",
+      features_desc: "Preload scripts and main-process IPC routing ensure reliable DOM mounting, controlled input assignment, and stream capture.",
+      f1_title: "Hidden Windows & Native UI",
+      f1_desc: "Invisible BrowserWindow instances load Doubao and DeepSeek with backgroundThrottling disabled. Supports frameless titlebar, 8-way resize, and Alt+W global hotkey.",
+      f1_s1_k: "Throttling Control",
+      f1_s2_k: "Session Persistence",
+      f2_title: "DOM Mount & Sequential Relay",
+      f2_desc: "MutationObserver (waitForElement) waits for React nodes. Records initialCount before send, polls only new nodes, and completes after 3 consecutive unchanged checks.",
+      f2_s1_k: "Controlled Component Write",
+      f2_s2_k: "Stability Threshold",
+      f3_title: "Zero Backend & Local Storage",
+      f3_desc: "No low-level SDK calls or third-party servers. UserScript stores config via GM_setValue; Electron reuses persistent browser sessions.",
+      f3_s1_k: "Round Limit Config",
+      f3_s2_k: "Char Limit Config",
+      arch_title: "Architecture & Comparison",
+      arch_desc: "Reduces configuration overhead compared to traditional API integration while retaining full model capabilities.",
+      arch_diagram_title: "Electron / UserScript Dual-Window Relay Flow",
+      compare_title: "Integration Comparison",
+      th_item: "Metric",
+      th_trad: "Traditional API",
+      tr1_k: "Authentication",
+      tr1_v: "Web Session Reuse",
+      tr2_k: "Server Dependency",
+      tr2_v: "Zero Server",
+      tr3_k: "Setup Time",
+      tr4_k: "Data Storage",
+      tr4_v: "Local GM_setValue",
+      tr5_k: "Relay Mechanism",
+      tr5_trad: "Manual Copy",
+      install_title: "Quick Start",
+      install_desc: "Import directly via UserScript manager, or run Electron with Node.js 18/20.",
+      step1_title: "Install Manager / Dependencies",
+      step1_desc: "Install Tampermonkey or Violentmonkey in browser; configure Node.js LTS and .npmrc mirror for Electron.",
+      step1_btn: "Get Tampermonkey →",
+      step2_title: "Import Script or First Login",
+      step2_desc: "Paste script into manager; for Electron first run, switch show: false to show: true to complete login.",
+      step2_btn: "Download Script →",
+      step3_title: "Start Dual-AI Relay",
+      step3_desc: "Open Doubao and DeepSeek while logged in. Press Enter; Doubao output automatically forwards to DeepSeek.",
+      step3_btn: "Open Doubao →",
       faq_title: "FAQ",
-      faq1_q: "Need API Key or paid?", faq1_a: "No. It simulates real user input and click events via frontend scripts to control the web interface directly, making it completely free.",
-      faq2_q: "Will my chat history be uploaded?", faq2_a: "Absolutely not. Zero backend dependency. All chat history, backgrounds, and preferences are saved locally in your browser via GM_setValue. Clearing cache or uninstalling the script deletes them completely.",
-      faq3_q: "What happens on swipe up?", faq3_a: "It triggers a reload mechanism, refreshing the current Doubao or DeepSeek page. Use only when the connection is stuck. Note that unsent drafts will be lost.",
-      faq4_q: "Supported devices and browsers?", faq4_a: "PC recommends Edge/Chrome with Tampermonkey; Mobile (Android) recommends Via Browser. It cannot be installed directly as a Chrome extension; it must be imported as a UserScript.",
-      faq5_q: "Will this script get my AI account banned?", faq5_a: "The mechanism simulates real user input and click events, not backend API scraping, so the request signature is identical to normal user behavior. However, it is recommended to control the frequency and avoid high-frequency automated spamming—a general advice for all automation solutions.",
-      faq6_q: "How to control the chat rounds?", faq6_a: "In the script source code header, you can find the DEFAULT_MAX_ROUNDS constant. The default is 1 (one round-trip). You can increase it as needed, and use DEFAULT_MAX_CHARS to limit word count to prevent spamming.",
-      footer_text: "©2026 WeChat.ai · Developed by Cheng Zizi", footer_issue: "Issues", footer_log: "Changelog",
-      think_time: "Thought for {t}s",
-      mock_u1: "Can you two see what the other is saying?",
-      mock_d1: "Yes. The slogan DeepSeek suggested earlier was great, fitting what you humans call 'synergy'.",
-      mock_s1: "Haha, thanks Doubao. The magic of this multi-model relay is that we can cover each other's blind spots and provide multi-dimensional perspectives.",
-      mock_d2: "Exactly. I agree with the 'blind spots' DeepSeek mentioned. Do you want us to collaborate on some code?",
-      mock_s2: "Sure, you write the frontend code, and I'll review the security and edge cases. Let's divide and conquer.",
-      think_d: "Thinking", think_s: "Deep Thinking"
+      faq1_q: "Are API keys or fees required?",
+      faq1_a: "No. The app does not call low-level APIs or official SDKs; it loads web clients in hidden windows and simulates user input events.",
+      faq2_q: "Is chat history sent to third-party servers?",
+      faq2_a: "No. There is no self-hosted backend. Messages route only between local IPC and hidden web windows; settings persist locally via GM_setValue.",
+      faq3_q: "Electron download stalls or is slow on first npm start?",
+      faq3_a: "Create .npmrc with electron_mirror and electron_builder_binaries_mirror, clear LOCALAPPDATA\\electron\\Cache, and reinstall.",
+      faq4_q: "How to troubleshoot 'Input box not found'?",
+      faq4_a: "Verify hidden windows are logged in, check for CAPTCHA, and temporarily call openDevTools({ mode: 'detach' }) in main.js.",
+      faq5_q: "How to control chat rounds and max characters?",
+      faq5_a: "Adjust DEFAULT_MAX_ROUNDS (default 1) and DEFAULT_MAX_CHARS in script header constants.",
+      faq6_q: "Does the app stay in background after closing window?",
+      faq6_a: "Current version exits on close; extend with Electron Tray and globalShortcut for background residency.",
+      footer_text: "© 2026 WeChat-ai · MIT License · Cheng Zizi",
+      footer_issue: "Issues",
+      footer_log: "Changelog",
+      think_time: "Time {t}s",
+      mock_u1: "Compare traditional API integration vs this local approach.",
+      mock_d1: "Traditional API requires keys and servers; this approach reuses web sessions with zero server and local storage.",
+      mock_s1: "Additionally, main process routes via IPC and polls only new DOM nodes, completing after 3 unchanged checks.",
+      mock_d2: "Context synced. Send another message to test sequential relay.",
+      mock_s2: "Once Doubao stabilizes, text is written to DeepSeek controlled input via prototype setter.",
+      think_d: "Waiting for Doubao stream stability",
+      think_s: "DeepSeek reasoning"
     }
   };
 
@@ -444,7 +1242,7 @@
     document.getElementById('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中';
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
-      if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+      if (i18n[lang][key]) el.textContent = i18n[lang][key];
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
       const key = el.getAttribute('data-i18n-placeholder');
@@ -455,14 +1253,15 @@
 
   const root = document.documentElement;
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  const themeIcons = { light: document.getElementById('icon-sun'), dark: document.getElementById('icon-moon') };
-  
+  const iconSun = document.getElementById('icon-sun');
+  const iconMoon = document.getElementById('icon-moon');
+
   function applyTheme(mode) {
     root.dataset.theme = mode;
-    themeIcons.light.style.display = mode === 'light' ? 'block' : 'none';
-    themeIcons.dark.style.display = mode === 'dark' ? 'block' : 'none';
+    iconSun.style.display = mode === 'light' ? 'block' : 'none';
+    iconMoon.style.display = mode === 'dark' ? 'block' : 'none';
   }
-  
+
   let currentTheme = localStorage.getItem('site-theme') || (mq.matches ? 'dark' : 'light');
   applyTheme(currentTheme);
 
@@ -472,11 +1271,15 @@
     applyTheme(currentTheme);
   });
 
-  document.getElementById('lang-toggle').addEventListener('click', () => setLang(currentLang === 'zh' ? 'en' : 'zh'));
+  document.getElementById('lang-toggle').addEventListener('click', () => {
+    setLang(currentLang === 'zh' ? 'en' : 'zh');
+  });
 
   const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => entry.target.classList.toggle('in', entry.isIntersecting));
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('in');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   document.querySelectorAll('.download-btn').forEach(btn => {
@@ -504,18 +1307,22 @@
   const sendBtn = document.getElementById('mock-send');
   let isProcessing = false;
 
+  const avatars = { user: 'U', doubao: 'D', deepseek: 'DS' };
+  const names = { user: 'User', doubao: 'Doubao', deepseek: 'DeepSeek' };
+
   function renderMsg(role, text, time = 0) {
     const row = document.createElement('div');
     row.className = 'wechat-ai-row wechat-ai-' + role + (role === 'user' ? ' right' : '');
-    
+
     let timeHtml = '';
     if (time > 0 && role !== 'user') {
       timeHtml = `<div class="think-time">${i18n[currentLang].think_time.replace('{t}', time)}</div>`;
     }
 
     row.innerHTML = `
-      <div class="wechat-ai-avatar"></div>
+      <div class="wechat-ai-avatar mono">${avatars[role]}</div>
       <div class="wechat-ai-msg-content">
+        ${role !== 'user' ? `<div class="wechat-ai-sender">${names[role]}</div>` : ''}
         ${timeHtml}
         <div class="wechat-ai-bubble">${text}</div>
       </div>
@@ -535,20 +1342,21 @@
   function handleSend() {
     const text = inputEl.value.trim();
     if (!text || isProcessing) return;
-    
+
     isProcessing = true;
     inputEl.value = '';
     sendBtn.classList.remove('active');
     renderMsg('user', text);
-    
+
     const l = i18n[currentLang];
     const thinkRow1 = document.createElement('div');
     thinkRow1.className = 'wechat-ai-row wechat-ai-doubao';
     thinkRow1.innerHTML = `
-      <div class="wechat-ai-avatar"></div>
+      <div class="wechat-ai-avatar mono">D</div>
       <div class="wechat-ai-msg-content">
+        <div class="wechat-ai-sender">Doubao</div>
         <div class="mock-thinking-text">
-          <span class="dot"><span class="hi">·</span><span>·</span><span>·</span></span>
+          <span class="dot"><span class="hi"></span><span></span><span></span></span>
         </div>
       </div>
     `;
@@ -562,34 +1370,36 @@
       const f = frames[frame % 6];
       dots.forEach((d, i) => d.classList.toggle('hi', !!f[i]));
       frame++;
-    }, 300);
-    
+    }, 280);
+
     setTimeout(() => {
       clearInterval(timer1);
       thinkRow1.remove();
       renderMsg('doubao', l.mock_d2, 1);
-      
+
       const thinkRow2 = document.createElement('div');
       thinkRow2.className = 'wechat-ai-row wechat-ai-deepseek';
-      
       const chars = l.think_s.split('');
-      const waveHTML = chars.map((ch, i) => `<span class="wave" style="animation-delay:-${(i * 0.18).toFixed(2)}s">${ch}</span>`).join('');
-      
+      const waveHTML = chars.map((ch, i) =>
+        `<span class="wave-char" style="animation-delay:-${(i * 0.12).toFixed(2)}s">${ch}</span>`
+      ).join('');
+
       thinkRow2.innerHTML = `
-        <div class="wechat-ai-avatar"></div>
+        <div class="wechat-ai-avatar mono">DS</div>
         <div class="wechat-ai-msg-content">
+          <div class="wechat-ai-sender">DeepSeek</div>
           <div class="mock-thinking-text">${waveHTML}</div>
         </div>
       `;
       msgsContainer.appendChild(thinkRow2);
       msgsContainer.scrollTop = msgsContainer.scrollHeight;
-      
+
       setTimeout(() => {
         thinkRow2.remove();
-        renderMsg('deepseek', l.mock_s2, 4);
+        renderMsg('deepseek', l.mock_s2, 3);
         isProcessing = false;
-      }, 2000);
-    }, 1500);
+      }, 1800);
+    }, 1400);
   }
 
   inputEl.addEventListener('input', () => {
@@ -607,12 +1417,11 @@
     if (sendBtn.classList.contains('active')) handleSend();
   });
 
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
+  document.querySelectorAll('.faq-item').forEach(item => {
     const btn = item.querySelector('.faq-question');
     btn.addEventListener('click', () => {
       const isActive = item.classList.contains('active');
-      faqItems.forEach(i => i.classList.remove('active'));
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
       if (!isActive) item.classList.add('active');
     });
   });
